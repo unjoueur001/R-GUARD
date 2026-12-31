@@ -190,7 +190,7 @@ R-Code may support Latin, Arabic, Cyrillic, Chinese character repertoires, digit
 
 Unusual alphabets and arithmetic transformations do not inherently make passwords harder to crack or add entropy. The unpredictability must continue to come from Web Crypto. R-Core must not be used as a password seed or as a replacement for `crypto.getRandomValues()`.
 
-The iteration setting is planned to default to 1 and allow values up to 21. R-Core's cumulative iteration rule is (R_1=V_1), then (R_i=R_{i-1}\\times V_i). Numeric precision and overflow behavior still need to be specified before implementation.
+The iteration setting is planned to default to 1 and allow values up to 21. R-Core's cumulative iteration rule is `R_1 = V_1`, then `R_i = R_(i-1) × V_i`. Numeric precision and overflow behavior still need to be specified before implementation.
 
 See [R-Code architecture](docs/R-CODE-ARCHITECTURE.md) for the detailed design and current implementation status.
 
