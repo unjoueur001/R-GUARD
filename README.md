@@ -1,7 +1,7 @@
 # R-GUARD
 
 <p align="center">
-  <img src="app/logo.svg" alt="R-GUARD shield logo" width="132" />
+  <img src="docs/images/rguard-mark.png" alt="R-GUARD shield logo" width="132" />
 </p>
 
 <p align="center"><strong>GENERATE · PROTECT · DEFEND</strong></p>
