@@ -174,6 +174,22 @@ The `rguard-core/` directory contains a deliberately minimal generator for devel
 
 The full extension retains its own configurable generator so its advanced preferences remain available.
 
+## R-Code: combining the engines
+
+R-Code is the planned transformation layer between R-GUARD's cryptographic generator and the experimental R-Core calculation:
+
+1. R-GUARD obtains fresh cryptographic random bytes with Web Crypto.
+2. R-Core calculates an experimental result using its mathematical inputs and configured iterations.
+3. R-Code uses the validated R-Core result to select a bounded transformation profile, such as a character repertoire or output format, and produces the final representation using cryptographically secure sampling.
+
+R-Code may support Latin, Arabic, Cyrillic, Chinese character repertoires, digits, symbols, and user-defined sets. Unicode support must be tested carefully, and an ASCII-compatible option remains necessary because some websites reject non-ASCII characters.
+
+Unusual alphabets and arithmetic transformations do not inherently make passwords harder to crack or add entropy. The unpredictability must continue to come from Web Crypto. R-Core must not be used as a password seed or as a replacement for `crypto.getRandomValues()`.
+
+The iteration setting is planned to default to 1 and allow values up to 21. R-Core's cumulative iteration rule is (R_1=V_1), then (R_i=R_{i-1}\\times V_i). Numeric precision and overflow behavior still need to be specified before implementation.
+
+See [R-Code architecture](docs/R-CODE-ARCHITECTURE.md) for the detailed design and current implementation status.
+
 ## R-Crypto and R-Core are separate
 
 - **R-Crypto** is the password-generation path. It uses the browser's native cryptographic random-number API.
