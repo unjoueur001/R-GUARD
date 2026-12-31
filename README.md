@@ -190,12 +190,19 @@ The iteration setting is planned to default to 1 and allow values up to 21. R-Co
 
 See [R-Code architecture](docs/R-CODE-ARCHITECTURE.md) for the detailed design and current implementation status.
 
-## R-Crypto and R-Core are separate
+## R-GUARD, R-Core, and R-Code
 
-- **R-Crypto** is the password-generation path. It uses the browser's native cryptographic random-number API.
-- **R-Core** is an experimental mathematical project. It is not used to generate passwords and must never replace Web Crypto for password generation.
+The planned architecture gives each engine a separate responsibility:
 
-R-Core currently has unresolved mathematical specification items, including the initial state, the definition of H, locale-to-number mapping for P, and numeric precision. Its time, calendar, session, and locale inputs are predictable. It must not be described as cryptographically secure.
+- **R-GUARD / R-Crypto** supplies cryptographically secure randomness through the Web Crypto API.
+- **R-Core** calculates an experimental mathematical result using its inputs and configured iteration count.
+- **R-Code** uses the validated R-Core result to select a bounded transformation profile and formats the final output while continuing to use Web Crypto for every random choice.
+
+The intended iteration setting defaults to 1 and has a maximum of 21. R-Core's proposed cumulative rule is `R_1=V_1`, then `R_i=R_(i-1) × V_i`.
+
+R-Core's full formula is not yet finalized. The initial state, H, P mapping, F behavior, numeric precision, and overflow handling still need specification. The R-Code integration is currently documented as an architecture proposal, not a finished or active password-generation pipeline. Until implementation and tests are complete, the existing R-GUARD generator remains the actual password-generation path.
+
+Time, calendar, session, and locale inputs are predictable. Neither R-Core nor R-Code may be described as cryptographically secure by themselves. Unusual alphabets and arithmetic transformations do not inherently add entropy.
 
 ## R-Core calculation map
 
