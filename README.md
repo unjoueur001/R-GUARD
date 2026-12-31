@@ -32,6 +32,14 @@ R-GUARD is a lightweight project for creating random passwords directly on the u
 
 The web app and extension interface are currently in French. This README is in English.
 
+## Language detection plan
+
+R-GUARD is planned to detect the browser's default language automatically and display the matching interface. French (`fr`) and English (`en`) are the initial planned locales; additional languages can be added later. Translation files should be bundled locally, without calling an external translation service.
+
+For the browser extension, use the WebExtensions `_locales/<locale>/messages.json` structure and set `default_locale` in the manifest. For the web app, use `navigator.languages` with `navigator.language` as a fallback, and provide a manual language selector.
+
+The language also has an experimental mathematical parameter `P` in R-Core. Each supported locale will need a stable numeric value in a documented mapping. **That mapping has not been selected yet**, so no numeric values should be guessed or silently assigned.
+
 ## Project structure
 
 ```text
@@ -115,11 +123,11 @@ R-GUARD keeps the experimental mathematical project separate from password gener
 - **R-Crypto** is the password-generation path. It uses the browser's native cryptographic random-number API.
 - **R-Core** is an experimental mathematical algorithm being specified and studied. It is **not currently used** to generate passwords and must not replace the browser's cryptographic random-number generator.
 
-### R-Core: current experimental specification
+## R-Core: current experimental specification
 
-The following describes the current design notes, not a finished or validated cryptographic algorithm.
+The following describes the current design notes, not a finished or validated cryptographic algorithm. The specification is intentionally marked as experimental because some relationships and initial values are still unresolved.
 
-#### X: system time and session runtime
+### X: system time and session runtime
 
 The geographic-location component has been removed. The current proposed definition is:
 
@@ -131,7 +139,7 @@ X         = T_OS^3 + T_session
 
 `T_session` is intended to be measured with the browser's monotonic `performance.now()` clock. `T_OS` is a wall-clock timestamp and can be changed by the operating system or user. The two values are numeric inputs to an experimental formula, not guaranteed sources of unpredictable entropy.
 
-#### U: calendar components
+### U: calendar components
 
 The proposed calendar product is:
 
@@ -141,34 +149,121 @@ U = year × month × ISO_week × day_of_month × hour × minute × second
 
 The selected components are taken from the client's local date and time. The day is the **day of the month**, not the day of the week. The week number is intended to follow ISO week numbering.
 
-#### Zero substitution
+### Zero substitution
 
 If `X` or `U` equals zero, the current proposal substitutes:
 
 ```text
 F = 2.098763900983 ^ N0
+X' = F when X = 0; otherwise X' = X
+U' = F when U = 0; otherwise U' = U
 ```
 
-The decimal part is to be preserved; no integer rounding is intended for `F`.
+The decimal part of `F` is to be preserved; no integer rounding is intended. Its precision and numeric representation must be explicitly specified before implementation.
 
-#### Recursive equation
+### P: browser language parameter
 
-The original recurrence currently recorded for R-Core is:
+`P` is a numeric parameter selected according to the browser's default language/locale. Each supported language must receive a stable, documented numeric value. For example, the locale identifier is used to look up `P`; the text `fr-FR` or `en-US` is not itself a numeric coefficient.
+
+The exact locale-to-number mapping has **not** been chosen. Until it is defined, `P` is a symbolic input and must not be assigned an arbitrary value.
+
+### Recursive equations
+
+The original recurrence currently recorded for R-Core is preserved as the reference formula:
 
 ```text
 N_(t+1) = N_t + N_t^2 + 4*N_t^3 + H*N_t
            + floor((6492*N_t^2) / 400)
 ```
 
-**Open specification items:** the exact rule connecting `X` and `U` to `H` has not yet been fixed. The seed and initialization rule for `N0` also need to be made unambiguous before implementation. These gaps are intentionally documented rather than guessed. Arbitrary-precision arithmetic will be needed for large intermediate values.
+The proposed extended recurrence adds the two language-dependent terms requested for R-Core: `P` and `P × N_t`.
 
-### Important security note about R-Core
+```text
+N_(t+1) = N_t + N_t^2 + 4*N_t^3 + H*N_t
+           + floor((6492*N_t^2) / 400) + P + (P × N_t)
+```
 
-System clocks, calendar values, and session timers are observable or predictable. Making a formula more complicated does not make its output cryptographically secure. R-Core is for mathematical experimentation unless and until it receives a rigorous design, analysis, and independent review. Passwords must continue to be generated by R-Crypto using Web Crypto.
+This extension does not replace the documented original recurrence. It is a separate proposed version.
+
+### R-Core calculation and dependency diagram
+
+The diagram shows which inputs feed each calculation and where their results are used. It also shows the unresolved connection between `X`, `U`, and `H`.
+
+```mermaid
+flowchart TD
+  OS["OS clock: T_OS in ms"] --> CUBE["T_OS cubed: T_OS³"]
+  SESSION["Local session timer: T_session"] --> X["X = T_OS³ + T_session"]
+  CUBE --> X
+
+  YEAR["A: year"] --> UMUL["Multiply calendar components"]
+  MONTH["M: month"] --> UMUL
+  WEEK["S: ISO week number"] --> UMUL
+  DAY["J: day of month"] --> UMUL
+  HOUR["Hr: hour"] --> UMUL
+  MINUTE["Min: minute"] --> UMUL
+  SECOND["Sec: second"] --> UMUL
+  UMUL --> U["U = A × M × S × J × Hr × Min × Sec"]
+
+  X --> ZERO["Check X and U for zero"]
+  U --> ZERO
+  N0["N₀: initial state, definition pending"] --> F["F = 2.098763900983^N₀"]
+  F --> ZERO
+  ZERO --> XU["X' and U': replace zero values with F"]
+
+  LOCALE["Browser default language"] --> MAP["Stable locale-to-number mapping"]
+  MAP --> P["P"]
+  NT["Current state Nₜ"] --> PNT["P × Nₜ"]
+  P --> PNT
+
+  XU -. "relationship to H not finalized" .-> H["H: recurrence input"]
+  H --> HNT["H × Nₜ"]
+  NT --> HNT
+
+  NT --> BASE["Nₜ + Nₜ² + 4Nₜ³"]
+  NT --> FLOOR["floor(6492 × Nₜ² / 400)"]
+  BASE --> SUM["Add all recurrence terms"]
+  FLOOR --> SUM
+  HNT --> SUM
+  P --> SUM
+  PNT --> SUM
+  SUM --> NEXT["Next state Nₜ₊₁"]
+```
+
+### What each calculation changes
+
+| Calculation | Direct effect |
+|---|---|
+| `T_OS³` | Produces the cubed operating-system timestamp contribution to `X`. |
+| `T_session` | Adds elapsed R-GUARD session time to `X`. |
+| `X = T_OS³ + T_session` | Combines the two time-based values into `X`. |
+| `A × M × S × J × Hr × Min × Sec` | Produces calendar product `U`. If any factor is zero, the product is zero. |
+| `F = 2.098763900983^N₀` | Provides the proposed replacement for a zero `X` or `U`. |
+| `floor(6492 × Nₜ² / 400)` | Produces an integer-valued term in the recurrence. |
+| `4 × Nₜ³` | Produces the cubic contribution to the next state. |
+| `H × Nₜ` | Adds the recurrence term controlled by `H`; its final definition is pending. |
+| `P` | Adds the numeric value assigned to the browser's default language. |
+| `P × Nₜ` | Makes the language parameter contribute in proportion to the current state. |
+| Final sum | Combines the original recurrence terms and the two proposed language terms to produce `Nₜ₊₁`. |
+
+### Open specification items
+
+The following points must be defined before R-Core is implemented:
+
+1. **The exact definition of `H`:** the relationship between `X`, `U`, and `H` is not yet fixed. The previous idea of using elapsed time since device startup was not finalized. The current `T_session` is specifically the R-GUARD context runtime used in `X`.
+2. **The initial state `N₀`:** a proposed expression `N₀ = Nₜ³ × Nₜ = Nₜ⁴` depends on `Nₜ`. If `N₀` is also needed to start the recurrence, this creates a circular dependency unless a separate seed or initialization rule is defined.
+3. **The language mapping for `P`:** assign stable numeric values to supported locales and document how unknown locales are handled.
+4. **Numeric precision:** `T_OS³`, repeated recurrence steps, and the fractional fallback may become extremely large. The implementation needs arbitrary-precision arithmetic and a documented precision/rounding policy.
+5. **Zero behavior:** because the calendar product includes hour, minute, and second, it can equal zero whenever any of those components is zero. This is a consequence of the current formula and should be tested intentionally.
+
+Do not silently guess these missing rules or claim the recurrence is cryptographically secure.
+
+## Important security note about R-Core
+
+System clocks, calendar values, session timers, and browser locale are observable or predictable. Making a formula more complicated does not make its output cryptographically secure. R-Core is for mathematical experimentation unless and until it receives rigorous design, analysis, and independent review. Passwords must continue to be generated by R-Crypto using Web Crypto.
 
 ## Security and privacy
 
-- Password generation uses `crypto.getRandomValues()`, not `Math.random()`.
+- Password generation uses `crypto.getRandomValues()`, not `Math.random()` or R-Core.
 - R-GUARD does not store generated passwords or keep a password history.
 - R-GUARD does not send generated passwords to a R-GUARD server.
 - The form assistant is optional and requires a user action to enable it for a site.
