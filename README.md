@@ -16,7 +16,7 @@
   <img alt="Runs locally" src="https://img.shields.io/badge/design-local--first-168c70.svg">
 </p>
 
-R-GUARD is a lightweight project for creating random passwords directly on the user's device. It includes a standalone web application and an optional browser extension that can help fill password fields when the user explicitly enables it for a website.
+R-GUARD is a lightweight project for creating random passwords directly on the user's device. It includes a standalone web application, an optional browser extension with a floating SmartFill suggestion, and a separate minimal library named R-GUARD Core for developers who want to reuse the generator without the full product.
 
 > **Security status:** R-GUARD is an experimental project and has not undergone an independent security audit. Do not describe it as unbreakable, certified, or equivalent to an audited password manager.
 
@@ -27,7 +27,8 @@ R-GUARD is a lightweight project for creating random passwords directly on the u
 - Uses the browser's **Web Crypto API** (`crypto.getRandomValues`) for password generation.
 - Uses rejection sampling when selecting characters to avoid modulo bias.
 - Lets the user copy a generated password deliberately.
-- Offers an optional, site-by-site browser form assistant.
+- Offers an optional, site-by-site browser form assistant. When enabled, a compact R-GUARD suggestion appears below a supported new-password field; the user must click to generate and insert the password.
+- Includes `rguard-core/`, a minimal reusable library without the extension UI, SmartFill, saved preferences, or R-Core.
 - Keeps password generation on the user's device. R-GUARD has no account system, password history, telemetry, or remote password-generation service.
 
 The web app and extension interface are currently in French. This README is in English.
@@ -162,6 +163,9 @@ R-GUARD/
 │   ├── options.css
 │   ├── options.js
 │   └── icons/
+├── rguard-core/         # Minimal reusable generator library for other developers
+│   ├── rguard-core.js
+│   └── README.md
 ├── tests/               # Automated tests for the shared generator core
 ├── SECURITY.md
 ├── LICENSE
@@ -212,9 +216,9 @@ The local server only serves the files on the loopback interface. It is not a R-
 
 Browser support must be verified on each target browser and version before calling the extension production-ready.
 
-## Optional password form assistant
+## Optional SmartFill password form assistant
 
-The assistant is opt-in. The user enables it for the currently open website and grants the browser's requested site permission. When the user explicitly chooses **Generate and fill**, R-GUARD generates a password locally and fills supported password fields in that form.
+The assistant is opt-in. The user enables it for the currently open website and grants the browser's requested site permission. When a supported new-password field receives focus, a compact R-GUARD suggestion appears just below the field, similar to a browser autofill suggestion. The user must click **Générer un mot de passe** before R-GUARD generates a password locally and fills supported password fields in that form.
 
 The user remains responsible for reviewing and submitting the form. After submission, the browser's own password manager may offer to save the credentials, depending on browser behavior and settings. R-GUARD does not write directly to the browser's private password vault and cannot guarantee that a save prompt will appear.
 
@@ -389,3 +393,10 @@ Passing automated tests does not prove that the application or extension is secu
 ## License
 
 R-GUARD is distributed under the [MIT License](LICENSE).
+
+
+## R-GUARD Core: reusable generator
+
+The `rguard-core/` directory contains a deliberately minimal generator for developers who want to reuse the password-generation engine without the full R-GUARD product. It has no settings page, extension UI, SmartFill, saved preferences, or R-Core. See [rguard-core/README.md](rguard-core/README.md) for the API and examples.
+
+The full extension continues to use its own configurable generator so that its advanced preferences remain available. The standalone R-GUARD Core API is a separate, simpler integration surface.
