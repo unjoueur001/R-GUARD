@@ -92,6 +92,15 @@ Preferences are saved locally with the browser extension storage API. Only confi
 
 **Important:** character exclusions and repetition limits change the allowed output format; they do not add cryptographic entropy or make the generator mathematically harder to crack by themselves. Password generation continues to use Web Crypto. The optional form assistant uses the saved preferences and remains restricted to HTTPS.
 
+## Platform availability
+
+- **Firefox:** development extension package, see [platform instructions](platforms/README.md).
+- **Chrome, Opera GX and Edge:** shared Chromium-based extension package, see [platform instructions](platforms/README.md).
+- **Safari:** not packaged yet; requires an Apple/Xcode build on macOS.
+- **Linux and Windows:** the local web app works in a browser today; a native desktop application is planned but not yet packaged. See [desktop status](desktop/README.md).
+
+GitHub Actions can create downloadable Firefox and Chromium development ZIP artifacts. These are not signed store releases.
+
 ## Quick start for new users
 
 ### Use the web app
