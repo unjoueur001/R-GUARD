@@ -70,12 +70,18 @@ for (const id of ['lowercase', 'uppercase', 'digits', 'symbols']) {
 }
 $('excluded-chars').addEventListener('input', updateAlphabetInfo);
 $('min-length').addEventListener('change', () => {
-  $('max-length').min = $('min-length').value;
-  $('default-length').min = $('min-length').value;
+  const minimum = Number($('min-length').value);
+  $('max-length').min = String(minimum);
+  $('default-length').min = String(minimum);
+  if (Number($('max-length').value) < minimum) $('max-length').value = String(minimum);
+  if (Number($('default-length').value) < minimum) $('default-length').value = String(minimum);
 });
 $('max-length').addEventListener('change', () => {
-  $('default-length').max = $('max-length').value;
-  $('max-repeats').max = $('max-length').value;
+  const maximum = Number($('max-length').value);
+  $('default-length').max = String(maximum);
+  $('max-repeats').max = String(maximum);
+  if (Number($('default-length').value) > maximum) $('default-length').value = String(maximum);
+  if (Number($('max-repeats').value) > maximum) $('max-repeats').value = String(maximum);
 });
 
 $('settings-form').addEventListener('submit', async (event) => {
