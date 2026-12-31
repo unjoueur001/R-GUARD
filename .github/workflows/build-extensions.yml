@@ -1,0 +1,36 @@
+name: Build browser extension packages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "extension/**"
+      - ".github/workflows/build-extensions.yml"
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Firefox package
+        run: |
+          mkdir -p dist/firefox
+          cp -R extension/. dist/firefox/
+          cd dist
+          zip -qr R-GUARD-Firefox-1.5.0.zip firefox
+      - name: Prepare Chromium package
+        run: |
+          mkdir -p dist/chromium
+          cp -R extension/. dist/chromium/
+          cp extension/manifest.chromium.json dist/chromium/manifest.json
+          cd dist
+          zip -qr R-GUARD-Chromium-1.5.0.zip chromium
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: R-GUARD-browser-packages
+          path: |
+            dist/R-GUARD-Firefox-1.5.0.zip
+            dist/R-GUARD-Chromium-1.5.0.zip
+          if-no-files-found: error
+          retention-days: 30
