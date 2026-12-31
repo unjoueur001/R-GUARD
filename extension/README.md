@@ -1,6 +1,6 @@
 # R-GUARD Browser Extension
 
-A local-first password generator with a configurable options page and an optional, opt-in HTTPS password form assistant.
+A local-first password generator with a configurable options page and an optional, opt-in HTTPS SmartFill assistant. When enabled for a site, a compact R-GUARD suggestion appears below supported new-password fields; the user clicks it to generate and insert a password.
 
 ## Configure the generator
 
