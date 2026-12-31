@@ -46,7 +46,7 @@ This offline promise concerns password generation. Installing or downloading the
 There is no subscription, mandatory account, activation server, or expiry timer in the project design. A user can keep the downloaded open-source version and continue using it without paying R-GUARD or connecting to an R-GUARD server. This is not a promise of lifetime updates or permanent compatibility with future browser and operating-system releases. Keep a backup of the downloaded release.
 
 <p align="center">
-  <img src="docs/images/download-keep-forever.svg" alt="Download once and keep forever: no subscription, no account, no cloud dependency, keep your copy" width="100%">
+  <img src="docs/images/download-keep-forever.png" alt="Download once and keep forever: no subscription, no account, no cloud dependency, keep your copy" width="100%">
 </p>
 
 ## Local-only privacy
