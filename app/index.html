@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071322">
+  <meta name="description" content="R-GUARD, générateur local de mots de passe.">
+  <title>R-GUARD | Générateur de mots de passe</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="R-GUARD accueil">
+      <img src="logo.svg" class="brand-logo" alt="">
+      <span><strong>R-GUARD</strong><small>GENERATE · PROTECT · DEFEND</small></span>
+    </a>
+    <span class="local-pill"><i></i> LOCAL</span>
+  </header>
+
+  <main id="home" class="shell">
+    <section class="hero">
+      <div class="eyebrow">OPEN-SOURCE PASSWORD GENERATOR</div>
+      <h1>Des mots de passe<br><span>créés localement.</span></h1>
+      <p>Choisissez la longueur et les caractères, puis générez un mot de passe avec le générateur cryptographique de votre navigateur.</p>
+    </section>
+
+    <section class="panel" aria-label="Générateur R-GUARD">
+      <div class="section-heading">
+        <div><div class="eyebrow">R-CRYPTO</div><h2>Générateur de mots de passe</h2></div>
+        <span class="status"><i></i> PRÊT</span>
+      </div>
+
+      <div class="length-heading">
+        <label for="length">Longueur du mot de passe</label>
+        <div class="length-number-wrap"><input id="length-number" type="number" min="8" max="512" step="1" value="24" aria-label="Longueur en caractères"><span>car.</span></div>
+      </div>
+      <input id="length" class="range" type="range" min="8" max="512" value="24" aria-label="Régler la longueur du mot de passe">
+      <div class="range-limits"><span>8 caractères</span><span>512 caractères max.</span></div>
+
+      <fieldset class="checks">
+        <legend>Types de caractères</legend>
+        <label class="check-card"><input id="lowercase" type="checkbox" checked><span class="checkmark"></span><span><strong>Minuscules</strong><small>a à z</small></span></label>
+        <label class="check-card"><input id="uppercase" type="checkbox" checked><span class="checkmark"></span><span><strong>Majuscules</strong><small>A à Z</small></span></label>
+        <label class="check-card"><input id="digits" type="checkbox" checked><span class="checkmark"></span><span><strong>Chiffres</strong><small>0 à 9</small></span></label>
+        <label class="check-card"><input id="symbols" type="checkbox" checked><span class="checkmark"></span><span><strong>Symboles</strong><small>! @ # $ % …</small></span></label>
+      </fieldset>
+
+      <button id="generate-password" class="primary-button" type="button"><span aria-hidden="true">✦</span> Générer un mot de passe</button>
+
+      <div class="result-heading"><label for="password-output">Votre mot de passe</label><span id="result-state">En attente</span></div>
+      <div class="output-row">
+        <textarea id="password-output" class="output" rows="3" readonly autocomplete="off" spellcheck="false" placeholder="Votre mot de passe apparaîtra ici"></textarea>
+        <button id="copy-password" class="copy-button" type="button" disabled><span aria-hidden="true">▢</span><span>Copier</span></button>
+      </div>
+      <p id="password-message" class="message" role="status" aria-live="polite">Rien n'est enregistré par R-GUARD. La génération reste sur votre appareil.</p>
+      <div class="engine-note"><span class="engine-dot"></span><span><strong>Web Crypto API</strong> · génération cryptographique native du navigateur</span></div>
+    </section>
+
+    <section class="privacy-note">
+      <span class="privacy-icon" aria-hidden="true">✓</span>
+      <div><strong>Local. Simple. Sans compte.</strong><p>Aucun mot de passe n'est envoyé à un serveur ou conservé par R-GUARD.</p></div>
+    </section>
+    <footer><span>R-GUARD</span><span>LOCAL-FIRST · OPEN SOURCE</span></footer>
+  </main>
+  <script src="shared-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

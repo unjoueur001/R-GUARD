@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>R-GUARD</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <img class="logo" src="icons/logo-48.png" alt="">
+    <div class="brand-copy"><strong>R-GUARD</strong><small>GENERATE · PROTECT · DEFEND</small></div>
+    <span class="local-pill"><i></i> LOCAL</span>
+  </header>
+  <main>
+    <section class="generator" aria-label="Générateur de mots de passe">
+      <div class="section-heading"><div><span class="eyebrow">R-CRYPTO</span><h1>Créer un mot de passe</h1></div><span class="ready"><i></i> PRÊT</span></div>
+
+      <div class="length-heading"><label for="length-number">Longueur</label><div class="length-value"><input id="length-number" type="number" min="8" max="512" value="24" aria-label="Longueur en caractères"><span>car.</span></div></div>
+      <input id="length" type="range" min="8" max="512" value="24" aria-label="Régler la longueur">
+      <div class="range-limits"><span>8 min.</span><span>512 max.</span></div>
+
+      <fieldset class="checks">
+        <legend>Caractères à inclure</legend>
+        <label class="check-card"><input id="lowercase" type="checkbox" checked><span class="checkmark"></span><span>Minuscules <small>a-z</small></span></label>
+        <label class="check-card"><input id="uppercase" type="checkbox" checked><span class="checkmark"></span><span>Majuscules <small>A-Z</small></span></label>
+        <label class="check-card"><input id="digits" type="checkbox" checked><span class="checkmark"></span><span>Chiffres <small>0-9</small></span></label>
+        <label class="check-card"><input id="symbols" type="checkbox" checked><span class="checkmark"></span><span>Symboles <small>!@#$…</small></span></label>
+      </fieldset>
+
+      <button id="generate-password" class="primary-button" type="button"><span aria-hidden="true">✦</span> Générer un mot de passe</button>
+      <div class="result-heading"><label for="password-output">Résultat</label><span id="result-state">En attente</span></div>
+      <textarea id="password-output" rows="3" readonly spellcheck="false" placeholder="Votre mot de passe apparaîtra ici"></textarea>
+      <button id="copy-password" class="copy-button" type="button" disabled><span aria-hidden="true">▢</span> Copier le mot de passe</button>
+      <p id="password-message" class="message" role="status" aria-live="polite">Généré sur cet appareil. Non conservé par R-GUARD.</p>
+    </section>
+
+    <section class="site-assistant" aria-label="Assistant sur les sites web">
+      <div class="assistant-title"><span class="assistant-icon">R</span><div><h2>Assistant sur les sites</h2><p>Créer et remplir un mot de passe sur le site ouvert.</p></div></div>
+      <p id="site-name" class="site-name">Chargement du site actif…</p>
+      <div class="assistant-actions"><button id="enable-assistant" class="site-button" type="button">Activer sur ce site</button><button id="disable-assistant" class="site-button secondary" type="button">Désactiver</button></div>
+      <p class="permission-note">L'autorisation est limitée au site choisi. Le navigateur reste responsable de l'enregistrement du mot de passe.</p>
+      <p id="assistant-message" class="assistant-message" role="status"></p>
+    </section>
+    <p class="footnote"><span class="footnote-dot"></span> Web Crypto API · Génération locale</p>
+  </main>
+  <script src="shared-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
