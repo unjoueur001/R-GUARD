@@ -10,6 +10,7 @@
   <header class="topbar">
     <img class="logo" src="icons/logo-48.png" alt="">
     <div class="brand-copy"><strong>R-GUARD</strong><small>GENERATE · PROTECT · DEFEND</small></div>
+    <button id="open-settings" class="settings-button" type="button" title="Ouvrir les paramètres" aria-label="Ouvrir les paramètres">⚙ Paramètres</button>
     <span class="local-pill"><i></i> LOCAL</span>
   </header>
   <main>
@@ -18,7 +19,7 @@
 
       <div class="length-heading"><label for="length-number">Longueur</label><div class="length-value"><input id="length-number" type="number" min="8" max="512" value="24" aria-label="Longueur en caractères"><span>car.</span></div></div>
       <input id="length" type="range" min="8" max="512" value="24" aria-label="Régler la longueur">
-      <div class="range-limits"><span>8 min.</span><span>512 max.</span></div>
+      <div class="range-limits"><span><span id="range-min">8</span> min.</span><span><span id="range-max">512</span> max.</span></div>
 
       <fieldset class="checks">
         <legend>Caractères à inclure</legend>
@@ -39,7 +40,7 @@
       <div class="assistant-title"><span class="assistant-icon">R</span><div><h2>Assistant sur les sites</h2><p>Créer et remplir un mot de passe sur le site ouvert.</p></div></div>
       <p id="site-name" class="site-name">Chargement du site actif…</p>
       <div class="assistant-actions"><button id="enable-assistant" class="site-button" type="button">Activer sur ce site</button><button id="disable-assistant" class="site-button secondary" type="button">Désactiver</button></div>
-      <p class="permission-note">L'autorisation est limitée au site choisi. Le navigateur reste responsable de l'enregistrement du mot de passe.</p>
+      <p class="permission-note">L'autorisation est limitée au site HTTPS choisi. Le navigateur reste responsable de l'enregistrement du mot de passe.</p>
       <p id="assistant-message" class="assistant-message" role="status"></p>
     </section>
     <p class="footnote"><span class="footnote-dot"></span> Web Crypto API · Génération locale</p>
