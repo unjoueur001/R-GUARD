@@ -194,21 +194,10 @@ The iteration setting is planned to default to 1 and allow values up to 21. R-Co
 
 See [R-Code architecture](docs/R-CODE-ARCHITECTURE.md) for the detailed design and current implementation status.
 
-## R-GUARD, R-Core, and R-Code
-
-The planned architecture gives each engine a separate responsibility:
-
-- **R-GUARD / R-Crypto** supplies cryptographically secure randomness through the Web Crypto API.
-- **R-Core** calculates an experimental mathematical result using its inputs and configured iteration count.
-- **R-Code** uses the validated R-Core result to select a bounded transformation profile and formats the final output while continuing to use Web Crypto for every random choice.
-
-The intended iteration setting defaults to 1 and has a maximum of 21. R-Core's proposed cumulative rule is `R_1=V_1`, then `R_i=R_(i-1) × V_i`.
-
-R-Core's full formula is not yet finalized. The initial state, H, P mapping, F behavior, numeric precision, and overflow handling still need specification. The R-Code integration is currently documented as an architecture proposal, not a finished or active password-generation pipeline. Until implementation and tests are complete, the existing R-GUARD generator remains the actual password-generation path.
-
-Time, calendar, session, and locale inputs are predictable. Neither R-Core nor R-Code may be described as cryptographically secure by themselves. Unusual alphabets and arithmetic transformations do not inherently add entropy.
-
 ## R-Core calculation map
+
+The two PNG illustrations below are maintained in `docs/images/`: `offline-by-design.png` and `download-keep-forever.png`. The technical architecture maps that follow are SVG diagrams so their labels remain sharp when zoomed.
+
 
 The diagram below shows what each input calculates, where it flows, and which parts of the specification remain unresolved. It also makes the separation between experimental R-Core and the real password generator explicit.
 
