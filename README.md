@@ -157,6 +157,22 @@ The full extension retains its own configurable generator so its advanced prefer
 
 R-Core currently has unresolved mathematical specification items, including the initial state, the definition of H, locale-to-number mapping for P, and numeric precision. Its time, calendar, session, and locale inputs are predictable. It must not be described as cryptographically secure.
 
+## R-Core calculation map
+
+The diagram below shows what each input calculates, where it flows, and which parts of the specification remain unresolved. It also makes the separation between experimental R-Core and the real password generator explicit.
+
+<p align="center">
+  <img src="docs/images/r-core-calcul-map.svg" alt="R-Core calculation map showing X, U, P, N0, zero substitution, H and the recurrence, separated from Web Crypto password generation" width="100%">
+</p>
+
+The diagram is an explanatory map of the current proposal, not proof that R-Core is cryptographically secure. In particular, the definition of H, N₀ and the locale mapping for P are still open.
+
+## Intended use and project description
+
+R-GUARD is a local, open-source password generator intended to help individuals and public- or private-sector personnel create new passwords, including when responding to a data-breach incident. Password generation runs on the user's device. R-GUARD does not send generated passwords or settings to an R-GUARD server.
+
+R-GUARD is an independent experimental tool, not a government-approved incident-response product, not a breach-investigation service, and not a substitute for an organization's incident-response process. After a password is submitted to a website, that website receives it as part of its normal registration or password-change process.
+
 ## Linux and Windows desktop application
 
 The current web app runs locally in a browser on Linux and Windows. A native desktop application is planned separately under `desktop/`, with Windows and Linux packaging. No native executable, installer, or AppImage is released yet. See [desktop/README.md](desktop/README.md).
