@@ -94,9 +94,10 @@ Preferences are saved locally with the browser extension storage API. Only confi
 
 ## Platform availability
 
+Apple platforms, including Safari, are intentionally not supported or planned for this project.
+
 - **Firefox:** development extension package, see [platform instructions](platforms/README.md).
 - **Chrome, Opera GX and Edge:** shared Chromium-based extension package, see [platform instructions](platforms/README.md).
-- **Safari:** not packaged yet; requires an Apple/Xcode build on macOS.
 - **Linux and Windows:** the local web app works in a browser today; a native desktop application is planned but not yet packaged. See [desktop status](desktop/README.md).
 
 GitHub Actions can create downloadable Firefox and Chromium development ZIP artifacts. These are not signed store releases.
