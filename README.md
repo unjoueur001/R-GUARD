@@ -14,6 +14,10 @@
   <img alt="Runs locally" src="https://img.shields.io/badge/design-local--first-168c70.svg">
 </p>
 
+> 🧪 **Public beta: 1.5.0-beta.1**  
+> This is an experimental test build. Please read the [beta testing guide](BETA_TESTING.md) before installing it. Report bugs through [GitHub Issues](https://github.com/unjoueur001/R-GUARD/issues). Do not include passwords or private data in reports.  
+> [Download the beta ZIP](https://github.com/unjoueur001/R-GUARD/archive/refs/heads/beta/1.5.0-beta.1.zip).
+
 R-GUARD creates random passwords directly on the user's device. It includes a standalone web application, an optional browser extension with a floating SmartFill suggestion, and a separate minimal library named R-GUARD Core for developers.
 
 **Download once. Keep forever.** R-GUARD is an open-source download, not a subscription service: no recurring payment, no mandatory R-GUARD account, and no R-GUARD cloud dependency. Keep the version you downloaded and continue using it offline while your operating system and browser remain compatible. Updates are optional and are not promised forever.
