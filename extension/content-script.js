@@ -1,14 +1,16 @@
 (() => {
   'use strict';
+  if (location.protocol !== 'https:') return;
   if (globalThis.__R_GUARD_CONTENT_SCRIPT_ACTIVE__) return;
   globalThis.__R_GUARD_CONTENT_SCRIPT_ACTIVE__ = true;
 
+  const api = globalThis.browser || globalThis.chrome;
   let focusedField = null;
   let floatingHost = null;
   let shadow = null;
 
   function isPasswordField(node) {
-    return node instanceof HTMLInputElement && node.type === 'password' && !node.disabled && !node.readOnly && node.getClientRects().length > 0;
+    return location.protocol === 'https:' && node instanceof HTMLInputElement && node.type === 'password' && !node.disabled && !node.readOnly && node.getClientRects().length > 0;
   }
 
   function ensureWidget() {
@@ -28,7 +30,7 @@
     `;
     const card = document.createElement('div');
     card.className = 'card';
-    card.innerHTML = '<div class="brand"><span class="brand-mark">R</span> R-GUARD</div><button type="button">✦ Générer et remplir</button><span class="hint">Création locale. Votre navigateur peut proposer de l’enregistrer.</span><div class="status" aria-live="polite"></div>'; 
+    card.innerHTML = '<div class="brand"><span class="brand-mark">R</span> R-GUARD</div><button type="button">✦ Générer et remplir</button><span class="hint">Création locale. Votre navigateur peut proposer de l’enregistrer.</span><div class="status" aria-live="polite"></div>';
     shadow.append(style, card);
     const button = shadow.querySelector('button');
     button.addEventListener('pointerdown', (event) => event.preventDefault());
@@ -50,12 +52,10 @@
 
   function showWidget(field) {
     if (!isPasswordField(field)) return;
-    // Never offer to replace a field explicitly marked as an existing password.
     if ((field.autocomplete || '').toLowerCase() === 'current-password') return;
     focusedField = field;
     ensureWidget();
-    const status = shadow.querySelector('.status');
-    status.textContent = '';
+    shadow.querySelector('.status').textContent = '';
     positionWidget();
   }
 
@@ -72,21 +72,19 @@
     input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   }
 
-  function fillPassword() {
-    if (!focusedField || !globalThis.RGuardCore) return;
+  async function fillPassword() {
+    if (location.protocol !== 'https:' || !focusedField || !globalThis.RGuardCore) return;
     try {
-      const password = globalThis.RGuardCore.generatePassword({ length: 24, lowercase: true, uppercase: true, digits: true, symbols: true });
+      const stored = await api.storage.local.get('rguardSettings');
+      const settings = globalThis.RGuardCore.normalizeSettings(stored.rguardSettings || {});
+      const password = globalThis.RGuardCore.generatePassword({ ...settings, length: settings.defaultLength });
       const form = focusedField.form;
-      const candidates = form
-        ? [...form.querySelectorAll('input[type="password"]')]
-        : [focusedField];
+      const candidates = form ? [...form.querySelectorAll('input[type="password"]')] : [focusedField];
       const targets = candidates.filter((field) => isPasswordField(field) && (field.autocomplete || '').toLowerCase() !== 'current-password');
       if (!targets.includes(focusedField)) targets.push(focusedField);
       targets.forEach((field) => setNativeValue(field, password));
-      const status = shadow.querySelector('.status');
-      status.textContent = 'Rempli. Le navigateur peut proposer de l’enregistrer après validation.';
+      shadow.querySelector('.status').textContent = 'Rempli. Le navigateur peut proposer de l’enregistrer après validation.';
       floatingHost.style.display = 'block';
-      // Do not store or copy the generated value. It remains only in the form field.
       setTimeout(hideWidget, 2800);
     } catch (error) {
       shadow.querySelector('.status').textContent = error.message || 'Génération impossible.';
