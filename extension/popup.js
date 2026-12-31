@@ -2,29 +2,54 @@
 const $ = (id) => document.getElementById(id);
 const api = globalThis.browser || globalThis.chrome;
 const HELPER_ID = 'rguard-password-helper';
-const MIN_LENGTH = 8;
-const MAX_LENGTH = 512;
+const core = globalThis.RGuardCore;
+let preferences = core.normalizeSettings({});
 let activeTab = null;
 let activeOriginPattern = null;
 
 function setLength(value) {
   const parsed = Number(value);
   if (!Number.isFinite(parsed)) return;
-  const normalized = Math.min(MAX_LENGTH, Math.max(MIN_LENGTH, Math.round(parsed)));
+  const normalized = Math.min(preferences.maxLength, Math.max(preferences.minLength, Math.round(parsed)));
   $('length').value = String(normalized);
   $('length-number').value = String(normalized);
 }
+
+async function loadPreferences() {
+  try {
+    const stored = await api.storage.local.get('rguardSettings');
+    preferences = core.normalizeSettings(stored.rguardSettings || {});
+  } catch {
+    preferences = core.normalizeSettings({});
+  }
+  $('length').min = String(preferences.minLength);
+  $('length').max = String(preferences.maxLength);
+  $('length-number').min = String(preferences.minLength);
+  $('length-number').max = String(preferences.maxLength);
+  $('range-min').textContent = String(preferences.minLength);
+  $('range-max').textContent = String(preferences.maxLength);
+  $('lowercase').checked = preferences.lowercase;
+  $('uppercase').checked = preferences.uppercase;
+  $('digits').checked = preferences.digits;
+  $('symbols').checked = preferences.symbols;
+  setLength(preferences.defaultLength);
+}
+
 $('length').addEventListener('input', () => setLength($('length').value));
 $('length-number').addEventListener('change', () => setLength($('length-number').value));
 $('length-number').addEventListener('keydown', (event) => {
   if (event.key === 'Enter') { event.preventDefault(); setLength($('length-number').value); }
 });
 
+$('open-settings').addEventListener('click', async () => {
+  try { await api.runtime.openOptionsPage(); }
+  catch { $('password-message').textContent = 'Ouvre les paramètres de R-GUARD depuis la page des extensions du navigateur.'; }
+});
+
 $('generate-password').addEventListener('click', () => {
   try {
-    const core = globalThis.RGuardCore;
-    if (!core) throw new Error('Moteur R-GUARD introuvable. Rechargez l’extension.');
     const password = core.generatePassword({
+      ...preferences,
       length: Number($('length-number').value),
       lowercase: $('lowercase').checked,
       uppercase: $('uppercase').checked,
@@ -37,6 +62,7 @@ $('generate-password').addEventListener('click', () => {
     $('copy-password').disabled = false;
   } catch (error) {
     $('password-message').textContent = error.message || 'Génération impossible.';
+    $('copy-password').disabled = true;
   }
 });
 
@@ -62,7 +88,7 @@ async function loadActiveTab() {
     activeTab = tabs && tabs[0] ? tabs[0] : null;
     if (!activeTab?.url) throw new Error('Onglet inaccessible');
     const url = new URL(activeTab.url);
-    if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Ouvrez un site web en HTTP ou HTTPS.');
+    if (url.protocol !== 'https:') throw new Error('Assistant disponible uniquement sur les sites HTTPS.');
     activeOriginPattern = `${url.origin}/*`;
     $('site-name').textContent = `Site actuel : ${url.hostname}`;
     const granted = await api.permissions.contains({ origins: [activeOriginPattern] });
@@ -120,4 +146,7 @@ $('disable-assistant').addEventListener('click', async () => {
   }
 });
 
-loadActiveTab();
+(async () => {
+  await loadPreferences();
+  await loadActiveTab();
+})();
