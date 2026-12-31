@@ -40,6 +40,90 @@ For the browser extension, use the WebExtensions `_locales/<locale>/messages.jso
 
 The language also has an experimental mathematical parameter `P` in R-Core. Each supported locale will need a stable numeric value in a documented mapping. **That mapping has not been selected yet**, so no numeric values should be guessed or silently assigned.
 
+## How R-GUARD works
+
+The diagram below shows the normal password-generation path. R-Core is a separate mathematical experiment and is not part of this security-sensitive path.
+
+```mermaid
+flowchart TD
+    USER["You choose the password options"] --> APP["R-GUARD web app or browser extension"]
+    APP --> CHECK["Validate length and selected character groups"]
+    CHECK --> RNG["Browser Web Crypto API"]
+    RNG --> BYTES["crypto.getRandomValues()"]
+    BYTES --> SAMPLE["Unbiased character selection"]
+    SAMPLE --> OUTPUT["Password appears in your current device"]
+    OUTPUT --> COPY["You choose whether to copy it"]
+    APP2["Optional form assistant"] --> CONSENT["You enable it for one website"]
+    CONSENT --> HTTPS["Use only a trusted HTTPS website"]
+    HTTPS --> CLICK["You explicitly click Generate and fill"]
+    CLICK --> FILL["R-GUARD fills supported password fields"]
+    FILL --> SUBMIT["You review and submit the form"]
+    SUBMIT --> MANAGER["Your browser may offer to save the password"]
+```
+
+### What happens at each step?
+
+1. **Choose options:** select a password length and the character groups to include.
+2. **Generate locally:** the app asks the browser's Web Crypto API for random bytes. It does not use `Math.random()`.
+3. **Select characters:** rejection sampling avoids modulo bias when mapping random values to the selected character set.
+4. **Review the result:** the generated password is shown to you. R-GUARD does not keep a password history.
+5. **Copy or fill:** you decide whether to copy the password. The optional extension assistant requires a separate user action and a site permission.
+6. **Save credentials:** if you submit a form, your browser may display its own password-saving prompt. R-GUARD cannot force that prompt or write directly into the browser's private password vault.
+
+### Important extension safety note
+
+The repository's currently published extension manifest still includes both HTTP and HTTPS optional host permissions, and the current popup accepts both protocols. Until an HTTPS-only code fix is merged and tested, **do not use the form assistant on HTTP websites**. The standalone password generator does not need website access.
+
+## Quick start for new users
+
+### Use the web app
+
+1. Download or clone this repository.
+2. Start a local static server from the repository root:
+
+   ```bash
+   python3 -m http.server 8000 --bind 127.0.0.1 --directory app
+   ```
+
+3. Open `http://127.0.0.1:8000` in your browser.
+4. Choose a length and at least one character group.
+5. Select **Generate**, review the result, and copy it only when you are ready.
+
+### Try the extension
+
+1. Clone or download the repository.
+2. In Firefox, open `about:debugging#/runtime/this-firefox`.
+3. Select **Load Temporary Add-on…** and choose `extension/manifest.json`.
+4. The temporary extension is removed when Firefox closes. This is a developer/testing installation, not a public store release.
+5. Use the standalone generator independently of the optional form assistant.
+
+### If something does not work
+
+- **The extension does not appear:** reload it from the browser's extension developer page and check for manifest or console errors.
+- **The generator says Web Crypto is unavailable:** use a current browser and serve the app from localhost or a secure context.
+- **The form assistant does not appear:** check whether it was explicitly enabled for the current site and whether the browser granted that site's permission.
+- **Firefox removes the extension after closing:** that is expected for a temporary add-on installation.
+
+## Help R-GUARD reach more people
+
+R-GUARD is an early open-source project. Helpful ways to improve its discoverability and quality include:
+
+- **Try it and report reproducible bugs:** include your browser name/version, operating system, steps to reproduce, and the error message. Never include a real password or personal data.
+- **Improve the documentation:** installation screenshots, clearer explanations, and translations are welcome.
+- **Review the code:** especially password generation, browser permissions, content-script behavior, and privacy.
+- **Suggest a feature:** explain the user problem it solves rather than only naming a feature.
+- **Share the repository:** introduce it as an experimental local-first password generator, not as audited or guaranteed-secure software.
+
+### Before opening an issue
+
+1. Search existing issues to avoid duplicates.
+2. Use a clear title that describes the problem.
+3. List exact reproduction steps.
+4. State what you expected and what actually happened.
+5. Remove passwords, tokens, private URLs, and personal information from screenshots or logs.
+
+For security vulnerabilities, follow [SECURITY.md](SECURITY.md) instead of posting exploit details publicly.
+
 ## Project structure
 
 ```text
