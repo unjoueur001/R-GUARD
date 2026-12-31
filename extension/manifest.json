@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "R-GUARD Password Generator",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Local password generator with configurable character rules and optional HTTPS-only form assistant.",
   "icons": {
     "16": "icons/logo-16.png",
