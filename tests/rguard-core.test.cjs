@@ -28,5 +28,5 @@ test('R-GUARD Core rejects invalid lengths and empty alphabets', () => {
 });
 
 test('R-GUARD Core does not silently fall back when Web Crypto is unavailable', () => {
-  assert.throws(() => core.generatePassword({ length: 12, crypto: null }), /Web Crypto is required/);
+  assert.throws(() => core.generatePassword({ length: 12, crypto: {} }), /Web Crypto is required/);
 });
