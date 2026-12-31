@@ -16,6 +16,8 @@
 
 R-GUARD creates random passwords directly on the user's device. It includes a standalone web application, an optional browser extension with a floating SmartFill suggestion, and a separate minimal library named R-GUARD Core for developers.
 
+**Download once. Keep forever.** R-GUARD is an open-source download, not a subscription service: no recurring payment, no mandatory R-GUARD account, and no R-GUARD cloud dependency. Keep the version you downloaded and continue using it offline while your operating system and browser remain compatible. Updates are optional and are not promised forever.
+
 > **Security status:** R-GUARD is experimental and has not undergone an independent security audit. Do not describe it as unbreakable, certified, or equivalent to an audited password manager.
 
 ## Core features
@@ -28,6 +30,24 @@ R-GUARD creates random passwords directly on the user's device. It includes a st
 - Requires a deliberate click before generating and inserting a password.
 - Includes `rguard-core/`, a minimal reusable generator for developers who do not need the full extension.
 - Keeps password generation on the user's device. There is no R-GUARD account, cloud generation service, password history, analytics, or telemetry.
+
+## Offline by design
+
+R-GUARD and R-GUARD Core are designed to generate passwords locally. **An Internet connection is not required for password generation once the files are on the device.** The app can be served from the local computer, and the extension and Core library do not need an R-GUARD server.
+
+<p align="center">
+  <img src="docs/images/offline-by-design.png" alt="Offline by design: R-GUARD and R-GUARD Core generate passwords locally on the device without cloud generation" width="100%">
+</p>
+
+This offline promise concerns password generation. Installing or downloading the software, checking for updates, and visiting websites still require connectivity when those activities involve the Internet. SmartFill also needs the browser's permission to interact with the selected website, but it does not need an R-GUARD cloud service.
+
+## Keep your copy
+
+There is no subscription, mandatory account, activation server, or expiry timer in the project design. A user can keep the downloaded open-source version and continue using it without paying R-GUARD or connecting to an R-GUARD server. This is not a promise of lifetime updates or permanent compatibility with future browser and operating-system releases. Keep a backup of the downloaded release.
+
+<p align="center">
+  <img src="docs/images/download-keep-forever.svg" alt="Download once and keep forever: no subscription, no account, no cloud dependency, keep your copy" width="100%">
+</p>
 
 ## Local-only privacy
 
@@ -143,6 +163,10 @@ SmartFill is an optional browser form assistant. After the user enables it for a
 5. Review the form yourself before submitting it.
 
 SmartFill does not submit forms. The browser's own password manager may offer to save credentials after form submission, depending on browser behavior and settings. R-GUARD cannot force that prompt or write directly to the browser's private password vault.
+
+<p align="center">
+  <img src="docs/images/rguard-vs-core.svg" alt="Comparison of R-GUARD full browser extension and minimal R-GUARD Core library" width="100%">
+</p>
 
 ## R-GUARD Core
 
