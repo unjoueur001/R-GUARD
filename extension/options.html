@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>R-GUARD · Paramètres</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="icons/logo-48.png" alt="" width="44" height="44">
+    <div><strong>R-GUARD</strong><small>PARAMÈTRES DU GÉNÉRATEUR</small></div>
+    <span class="local">STOCKAGE LOCAL</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">PERSONNALISATION</p>
+      <h1>Configure ton générateur</h1>
+      <p>Choisis les caractères autorisés, les longueurs et la fréquence maximale de chaque caractère. Ces préférences restent sur cet appareil.</p>
+    </section>
+    <form id="settings-form">
+      <section class="panel">
+        <h2>1. Catégories de caractères</h2>
+        <p class="muted">Décoche une catégorie pour l'exclure des prochains mots de passe. Tu peux aussi exclure quelques caractères précis plus bas.</p>
+        <div class="grid checks">
+          <label><input id="lowercase" type="checkbox"><span><b>Minuscules</b><small>a-z</small></span></label>
+          <label><input id="uppercase" type="checkbox"><span><b>Majuscules</b><small>A-Z</small></span></label>
+          <label><input id="digits" type="checkbox"><span><b>Chiffres</b><small>0-9</small></span></label>
+          <label><input id="symbols" type="checkbox"><span><b>Symboles</b><small>! @ # $ % …</small></span></label>
+        </div>
+        <label class="field">Caractères précis à exclure
+          <input id="excluded-chars" type="text" maxlength="64" placeholder="Ex. O0Il| (laisser vide pour tout garder)">
+          <small>Chaque caractère écrit ici sera retiré du jeu disponible.</small>
+        </label>
+        <p id="alphabet-info" class="info" aria-live="polite"></p>
+      </section>
+      <section class="panel">
+        <h2>2. Limites de longueur</h2>
+        <div class="grid three">
+          <label class="field">Minimum<input id="min-length" type="number" min="8" max="512" required></label>
+          <label class="field">Maximum<input id="max-length" type="number" min="8" max="512" required></label>
+          <label class="field">Longueur par défaut<input id="default-length" type="number" min="8" max="512" required></label>
+        </div>
+        <p class="muted">La limite technique du prototype reste de 512 caractères. Le minimum, le maximum et la valeur par défaut sont tes préférences dans cette limite.</p>
+      </section>
+      <section class="panel">
+        <h2>3. Répétition des caractères</h2>
+        <label class="toggle"><input id="allow-repeats" type="checkbox"><span><b>Autoriser les répétitions</b><small>Permet à une même lettre, un chiffre ou un symbole d'apparaître plusieurs fois.</small></span></label>
+        <label class="field" id="max-repeats-wrap">Nombre maximal d'occurrences du même caractère
+          <input id="max-repeats" type="number" min="1" max="512" required>
+          <small>La limite s'applique à tout le mot de passe, pas seulement aux caractères côte à côte. Exemple : une limite de 3 autorise au maximum trois « a » dans le mot de passe entier.</small>
+        </label>
+        <p class="notice">Une limite faible peut rendre certaines longueurs impossibles si le jeu de caractères est trop petit. R-GUARD affichera une erreur plutôt que d'ignorer cette règle.</p>
+      </section>
+      <section class="panel permissions">
+        <h2>4. Permissions et confidentialité</h2>
+        <p><b>storage</b> : conserve uniquement ces préférences dans le stockage local de l'extension. Les mots de passe générés ne sont pas sauvegardés.</p>
+        <p><b>activeTab / scripting</b> : permettent à l'assistant d'intervenir dans l'onglet actif lorsque tu l'actives.</p>
+        <p><b>Accès au site</b> : demandé séparément pour le site choisi. Le générateur seul n'a pas besoin d'accéder aux pages web.</p>
+      </section>
+      <div class="actions">
+        <button id="save-settings" class="primary" type="submit">Enregistrer les paramètres</button>
+        <button id="reset-settings" class="secondary" type="button">Réinitialiser</button>
+      </div>
+      <p id="save-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script src="shared-core.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
