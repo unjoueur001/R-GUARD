@@ -72,7 +72,7 @@ flowchart TD
 
 ### Important extension safety note
 
-The repository's currently published extension manifest still includes both HTTP and HTTPS optional host permissions, and the current popup accepts both protocols. Until an HTTPS-only code fix is merged and tested, **do not use the form assistant on HTTP websites**. The standalone password generator does not need website access.
+**HTTPS enforcement:** the extension manifest now requests optional HTTPS host access only. The popup rejects non-HTTPS pages, and the content script refuses to run outside HTTPS. This is a targeted mitigation, not a substitute for a full independent security audit. The standalone password generator does not need website access.
 
 ## Extension settings
 
