@@ -74,6 +74,23 @@ flowchart TD
 
 The repository's currently published extension manifest still includes both HTTP and HTTPS optional host permissions, and the current popup accepts both protocols. Until an HTTPS-only code fix is merged and tested, **do not use the form assistant on HTTP websites**. The standalone password generator does not need website access.
 
+## Extension settings
+
+The browser extension has a dedicated settings page, opened from **Paramètres** in the extension popup or from the browser's extension manager.
+
+The settings page lets users:
+
+- enable or disable lowercase letters, uppercase letters, digits, and symbols;
+- exclude individual characters from the selected alphabet (for example, confusing characters such as `O`, `0`, `I`, and `l`);
+- set minimum, maximum, and default password lengths, within the prototype's technical range of 8–512 characters;
+- allow repeated characters and set the maximum total occurrences of any one character, or disallow repeats entirely.
+
+The repetition limit applies to a character across the entire password, not only to adjacent characters. For example, a maximum of 3 means the same `a` can appear no more than three times in the whole password.
+
+Preferences are saved locally with the browser extension storage API. Only configuration is stored; generated passwords are not. If the selected alphabet and repetition limit cannot produce the requested length, R-GUARD displays an error instead of silently ignoring the rule.
+
+**Important:** character exclusions and repetition limits change the allowed output format; they do not add cryptographic entropy or make the generator mathematically harder to crack by themselves. Password generation continues to use Web Crypto. The optional form assistant uses the saved preferences and remains restricted to HTTPS.
+
 ## Quick start for new users
 
 ### Use the web app
@@ -141,6 +158,9 @@ R-GUARD/
 │   ├── popup.js
 │   ├── content-script.js
 │   ├── shared-core.js
+│   ├── options.html       # Configurable extension settings
+│   ├── options.css
+│   ├── options.js
 │   └── icons/
 ├── tests/               # Automated tests for the shared generator core
 ├── SECURITY.md
