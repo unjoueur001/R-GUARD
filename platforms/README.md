@@ -1,6 +1,6 @@
 # R-GUARD platform support
 
-This folder documents platform targets and their real packaging requirements. A platform is not considered released merely because source code is shared with another browser.
+This folder documents the supported platform targets and their real packaging requirements. Apple platforms, including Safari, are intentionally out of scope. A platform is not considered released merely because source code is shared with another browser.
 
 ## Browser extensions
 
@@ -10,7 +10,6 @@ This folder documents platform targets and their real packaging requirements. A 
 | Chrome | `extension/manifest.chromium.json` | Chromium-compatible source package; validate in Chrome before store submission |
 | Opera GX | Same Chromium package as Chrome | Expected to use the Chromium build; test in Opera GX before claiming support |
 | Edge | Same Chromium package as Chrome | Expected to use the Chromium build; test in Edge before claiming support |
-| Safari | Requires Safari Web Extension conversion and Xcode packaging/signing on macOS | Not packaged yet |
 
 Firefox and Chromium use separate manifest files so browser-specific metadata does not leak between targets. The extension's shared HTML/CSS/JavaScript is reused.
 
@@ -31,10 +30,6 @@ Firefox and Chromium use separate manifest files so browser-specific metadata do
 4. Choose **Load unpacked** and select the extracted extension folder.
 
 Store publication, browser review, signing and policy compliance are separate steps. No store listing is implied by these development packages.
-
-### Safari
-
-Safari Web Extensions are based on WebExtensions, but Safari distribution requires Apple's conversion/build/signing workflow with Xcode on macOS. This repository does not yet contain a verified Safari app wrapper or signed Safari extension. Do not install the Firefox or Chromium package in Safari and assume it is supported.
 
 ## Linux and Windows desktop application
 
