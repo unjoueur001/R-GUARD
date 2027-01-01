@@ -200,7 +200,7 @@ The planned architecture gives each engine a separate responsibility:
 
 The intended iteration setting defaults to 1 and has a maximum of 21. R-Core's proposed cumulative rule is `R_1=V_1`, then `R_i=R_(i-1) × V_i`.
 
-R-Core's full formula is not yet finalized. The initial state, H, P mapping, F behavior, numeric precision, and overflow handling still need specification. The R-Code integration is currently documented as an architecture proposal, not a finished or active password-generation pipeline. Until implementation and tests are complete, the existing R-GUARD generator remains the actual password-generation path.
+R-Core now has a working mathematical specification: H is defined as a composite coefficient recalculated at each iteration from the browser's local hour, minute, second, millisecond, X, U, P, and Nₜ. The exact upstream result used for N₀, the complete P mapping, F substitution semantics, numeric precision, and overflow handling remain open. The R-Code integration is documented as an architecture baseline, not a finished or active password-generation pipeline. Until implementation and tests are complete, the existing R-GUARD generator remains the actual password-generation path. See [R-Core mathematical specification](docs/R-CORE-SPECIFICATION.md).
 
 Time, calendar, session, and locale inputs are predictable. Neither R-Core nor R-Code may be described as cryptographically secure by themselves. Unusual alphabets and arithmetic transformations do not inherently add entropy.
 
@@ -220,7 +220,7 @@ The diagram below shows what each input calculates, where it flows, and which pa
   <img src="docs/images/r-core-calcul-map.svg" alt="R-Core calculation map showing X, U, P, N0, zero substitution, H and the recurrence, separated from Web Crypto password generation" width="100%">
 </p>
 
-The diagram is an explanatory map of the current proposal, not proof that R-Core is cryptographically secure. In particular, the definition of H, N₀ and the locale mapping for P are still open.
+The diagram is an explanatory map of the current working specification, not proof that R-Core is cryptographically secure. H has a proposed v1.0 formula; N₀'s upstream calculation and the complete P mapping remain open.
 
 ## Intended use and project description
 
