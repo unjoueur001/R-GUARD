@@ -46,7 +46,7 @@ This offline promise concerns password generation. Installing or downloading the
 There is no subscription, mandatory account, activation server, or expiry timer in the project design. A user can keep the downloaded open-source version and continue using it without paying R-GUARD or connecting to an R-GUARD server. This is not a promise of lifetime updates or permanent compatibility with future browser and operating-system releases. Keep a backup of the downloaded release.
 
 <p align="center">
-  <img src="docs/images/download-keep-forever.png" alt="Download once and keep forever: no subscription, no account, no cloud dependency, keep your copy" width="100%">
+  <img src="docs/images/download-keep-forever.svg" alt="Download once and keep forever: no subscription, no account, no cloud dependency, keep your copy" width="100%">
 </p>
 
 ## Local-only privacy
@@ -203,6 +203,14 @@ The intended iteration setting defaults to 1 and has a maximum of 21. R-Core's p
 R-Core's full formula is not yet finalized. The initial state, H, P mapping, F behavior, numeric precision, and overflow handling still need specification. The R-Code integration is currently documented as an architecture proposal, not a finished or active password-generation pipeline. Until implementation and tests are complete, the existing R-GUARD generator remains the actual password-generation path.
 
 Time, calendar, session, and locale inputs are predictable. Neither R-Core nor R-Code may be described as cryptographically secure by themselves. Unusual alphabets and arithmetic transformations do not inherently add entropy.
+
+### Combined architecture
+
+The pyramid below summarizes the intended relationship between the three components. R-GUARD remains responsible for cryptographic randomness, R-Core is an experimental calculation layer, and R-Code is the planned transformation layer. Their complete integration is still under development.
+
+<p align="center">
+  <img src="docs/images/rguard-system-pyramid.svg" alt="R-GUARD ecosystem pyramid: cryptographic generation at the base, experimental R-Core calculations in the middle, and planned R-Code transformations at the top" width="100%">
+</p>
 
 ## R-Core calculation map
 
